@@ -1,0 +1,10 @@
+$ docker ps
+CONTAINER ID   IMAGE                           COMMAND                  CREATED        STATUS                  PORTS                                         NAMES
+00948b209e4d   softwaremill/elasticmq-native   "/sbin/tini -- /opt/…"   1 second ago   Up Less than a second   0.0.0.0:9324->9324/tcp, [::]:9324->9324/tcp   elasticmq
+
+$ docker logs elasticmq
+15:59:49.417 [main] INFO  org.elasticmq.server.Main$ - Starting ElasticMQ server (1.7.1) ...
+15:59:49.438 [elasticmq-pekko.actor.default-dispatcher-6] INFO  o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+15:59:49.447 [elasticmq-pekko.actor.default-dispatcher-8] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Started SQS rest server, bind address 0.0.0.0:9324, visible server address http://localhost:9324
+15:59:49.447 [main] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Metrics MBean org.elasticmq:name=Queues successfully registered
+15:59:49.447 [main] INFO  org.elasticmq.server.Main$ - === ElasticMQ server (1.7.1) started in 34 ms ===
